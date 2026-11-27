@@ -592,6 +592,11 @@ def scene_gdp(d, x, y, w, h):
             ey = ay + (by - ay) * (t + 0.5) / 5.0
             d.line([(sx, sy), (ex, ey)], fill=(178, 39, 30), width=1)
     gf = F(F_SANS_B, 9)
+    # "4.3%" call-out on a clean cream chip: the green line used to run
+    # straight through the digits. The chip (scene background colour) is
+    # drawn after the lines so it masks the line behind the text, then the
+    # text goes on top. Chip ends 4px clear of the arrowhead (x+w-22).
+    d.rectangle([x + w - 56, y + 4, x + w - 26, y + 17], fill=(244, 244, 240))
     d.text((x + w - 54, y + 6), "4.3%", font=gf, fill=(30, 125, 50))
 
 
@@ -625,7 +630,10 @@ def scene_heat(d, x, y, w, h):
     for wx in (92, 106, 120, 134, 148):
         d.arc([x + wx, y + 8, x + wx + 10, y + 30], 200, 340, fill=(196, 84, 32), width=2)
     hf = F(F_SANS_B, 10)
-    d.text((x + 64, y + 4), "2°C", font=hf, fill=(178, 39, 30))
+    # "2°C" call-out sits BELOW the place-box band (was at y+4, ~2px from
+    # the "13 WORLD" box — read as attached). At y+24 it clears the box,
+    # the sun rays (end x+42) and the heat waves (start x+92).
+    d.text((x + 64, y + 24), "2°C", font=hf, fill=(178, 39, 30))
 
 
 SCENES = {
