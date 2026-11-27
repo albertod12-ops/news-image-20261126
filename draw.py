@@ -322,7 +322,7 @@ PIN_COLORS = {1: (123, 45, 38), 2: (183, 121, 31), 3: (46, 125, 107),
 # and 6 go right (label 1 above label 6, matching pin 1 above pin 6).
 PIN_OFFSETS = {1: (27, 0), 2: (-14, 18), 3: (22, 20), 4: (-22, -20),
                5: (0, -30), 6: (19, 29), 7: (-30, 8), 8: (24, -16),
-               9: (-28, -6), 10: (-20, 20), 11: (-24, 18), 12: (24, -18)}
+               9: (-28, -6), 10: (26, 6), 11: (0, -24), 12: (24, -18)}
 MAP_BG = (232, 238, 242)
 MAP_DOT = (118, 124, 130)
 
@@ -391,6 +391,8 @@ def scene_cairo(d, x, y, w, h):
     d.rectangle([x, y + h - 26, x + w, y + h], fill=(70, 66, 60))  # road
     for dx in range(6, w, 26):
         d.line([(x + dx, y + h - 13), (x + dx + 12, y + h - 13)], fill=(240, 240, 230), width=2)
+    # fire glow on the road under the burning tank
+    d.ellipse([x + 52, y + h - 28, x + 132, y + h - 18], fill=(200, 60, 20))
     # tanker: white tank + red cab
     tx, ty = x + 22, y + h - 62
     d.rounded_rectangle([tx, ty, tx + 120, ty + 30], radius=12, fill=(245, 245, 240),
@@ -401,16 +403,26 @@ def scene_cairo(d, x, y, w, h):
         d.ellipse([wx - 7, ty + 28, wx + 7, ty + 42], fill=(30, 30, 30))
         d.ellipse([wx - 3, ty + 32, wx + 3, ty + 38], fill=(150, 150, 150))
     # flames + smoke above the tank (kept inside the scene)
-    for fx, fh, col in [(tx + 40, 26, (255, 140, 30)), (tx + 66, 34, (255, 90, 20)),
+    for fx, fh, col in [(tx + 40, 26, (255, 140, 30)), (tx + 53, 18, (255, 170, 60)),
+                        (tx + 66, 34, (255, 90, 20)), (tx + 79, 16, (255, 140, 30)),
                         (tx + 92, 24, (255, 170, 60))]:
         d.polygon([(fx - 9, ty), (fx, ty - fh), (fx + 9, ty)], fill=col)
-    for sx, sy, r in [(tx + 46, ty - 28, 7), (tx + 70, ty - 36, 9), (tx + 92, ty - 30, 6)]:
+    # hazard stripe on the tank + extra smoke drifting right of the place box
+    d.rectangle([tx + 8, ty + 4, tx + 16, ty + 26], fill=(255, 140, 30))
+    for sx, sy, r in [(tx + 46, ty - 28, 7), (tx + 70, ty - 36, 9), (tx + 92, ty - 30, 6),
+                      (tx + 100, ty - 20, 5)]:
         d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(120, 118, 112))
+    # street lamp at the left kerb + debris on the road
+    d.line([(x + 13, y + 30), (x + 13, y + h - 26)], fill=(60, 60, 60), width=2)
+    d.line([(x + 13, y + 30), (x + 22, y + 30)], fill=(60, 60, 60), width=2)
+    d.ellipse([x + 19, y + 28, x + 25, y + 34], fill=(255, 220, 120))
+    for dx, dy, dw in [(150, 6, 8), (180, 12, 10), (60, 14, 8)]:
+        d.rectangle([x + dx, y + h - dy - 3, x + dx + dw, y + h - dy], fill=(40, 38, 34))
 
 
 def scene_bogor(d, x, y, w, h):
     _sky(d, x, y, w, h, (168, 196, 214), (200, 214, 224))
-    for rx in range(8, w, 12):  # rain
+    for rx in range(6, w, 9):  # rain, denser
         d.line([(x + rx, y + 4), (x + rx - 4, y + 18)], fill=(140, 160, 180), width=1)
     d.polygon([(x, y + h), (x + w * 0.45, y + 8), (x + w, y + h)], fill=(122, 84, 48))  # hill
     d.polygon([(x + w * 0.45, y + 8), (x + w * 0.75, y + 30), (x + w, y + h),
@@ -420,20 +432,37 @@ def scene_bogor(d, x, y, w, h):
     d.rectangle([mx - 16, my, mx + 16, y + h], fill=(12, 10, 8))
     d.ellipse([mx - 14, my - 14, mx + 14, my + 4], fill=(255, 200, 80))  # lamp glow
     d.ellipse([mx - 4, my - 4, mx + 4, my + 4], fill=(255, 240, 170))
+    # timber frame around the mine mouth + rail tracks out of it
+    d.rectangle([mx - 20, my - 20, mx - 18, my + 8], fill=(96, 70, 44))
+    d.rectangle([mx + 18, my - 20, mx + 20, my + 8], fill=(96, 70, 44))
+    d.rectangle([mx - 24, my - 22, mx + 24, my - 18], fill=(96, 70, 44))
+    d.line([(mx - 6, my + 8), (mx - 46, y + h - 14)], fill=(60, 50, 40), width=2)
+    d.line([(mx + 6, my + 8), (mx - 34, y + h - 14)], fill=(60, 50, 40), width=2)
+    # yellow warning sign beside the mouth
+    d.polygon([(mx + 24, my + 14), (mx + 36, my + 14), (mx + 30, my + 2)], fill=(255, 200, 0))
+    d.text((mx + 28, my + 6), "!", font=F(F_SANS_B, 8), fill=(0, 0, 0))
     d.rectangle([x, y + h - 12, x + w, y + h], fill=(46, 109, 176))  # flood water
     for wx in range(10, w, 30):
         d.arc([x + wx, y + h - 10, x + wx + 18, y + h + 2], 180, 360,
               fill=(220, 235, 245), width=2)
+    # floating planks (flood debris)
+    d.rectangle([x + 30, y + h - 9, x + 44, y + h - 6], fill=(96, 66, 38))
+    d.rectangle([x + w - 60, y + h - 8, x + w - 46, y + h - 5], fill=(96, 66, 38))
 
 
 def scene_tariffs(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(226, 232, 238))
     base = y + h - 8
     for i, (bh, col) in enumerate([(10, (47, 93, 138)), (18, (120, 120, 120)),
-                                   (30, (178, 39, 30)), (22, (22, 35, 63))]):
+                                   (30, (178, 39, 30)), (22, (22, 35, 63)),
+                                   (36, (178, 39, 30))]):
         bx = x + 12 + i * 16
         d.rectangle([bx, base - bh, bx + 11, base], fill=col)
     d.line([(x + 6, base), (x + w - 6, base)], fill=(60, 60, 60), width=1)
+    # red up-arrow over the tariff bar (rates rising)
+    ax = x + 44
+    d.polygon([(ax + 5, base - 36), (ax + 11, base - 29), (ax, base - 29)],
+              fill=(178, 39, 30))
 
 
 def scene_kyiv(d, x, y, w, h):
@@ -442,11 +471,17 @@ def scene_kyiv(d, x, y, w, h):
         d.rectangle([x + bx, y + h - 8 - bh, x + bx + 16, y + h - 8], fill=(90, 88, 84))
     # missiles streaking DOWN on the right side — clear of the place box
     # (top-left) and of the REPORTED pill (bottom-right). Smoke trails above.
-    for mx, my in [(125, 16), (152, 14), (168, 16)]:
+    for mx, my in [(112, 20), (125, 16), (152, 14), (168, 16)]:
         d.polygon([(x + mx - 5, y + my - 6), (x + mx, y + my + 10),
                    (x + mx + 5, y + my - 6)], fill=(255, 120, 30))
         d.ellipse([x + mx - 3, y + my - 12, x + mx + 3, y + my - 6],
                   fill=(150, 148, 142))
+    # fire glow at the base of the tallest building + smoke drifting right
+    d.polygon([(x + 28, y + h - 8), (x + 32, y + h - 20), (x + 36, y + h - 8)],
+              fill=(255, 120, 30))
+    d.polygon([(x + 30, y + h - 8), (x + 32, y + h - 15), (x + 34, y + h - 8)],
+              fill=(255, 200, 90))
+    d.ellipse([x + 140, y + 3, x + 150, y + 13], fill=(150, 148, 142))
 
 
 def scene_hormuz(d, x, y, w, h):
@@ -459,37 +494,64 @@ def scene_hormuz(d, x, y, w, h):
         a = math.radians(ang)
         d.line([(mx, my), (mx + 9 * math.cos(a), my + 9 * math.sin(a))], fill=(60, 60, 60), width=2)
     d.ellipse([mx - 4, my - 4, mx + 4, my + 4], fill=(60, 60, 60))
+    # gulls in the sky (clear of the place box) + wave arcs + wake + buoy
+    for gx, gy in [(80, 5), (100, 3)]:
+        d.line([(x + gx - 4, y + gy + 2), (x + gx, y + gy), (x + gx + 4, y + gy + 2)],
+               fill=(60, 60, 60), width=1)
+    for wx in (50, 76, 102):
+        d.arc([x + wx, y + h - 19, x + wx + 16, y + h - 13], 180, 360,
+              fill=(235, 242, 248), width=1)
+    for wy in (y + h - 10, y + h - 6, y + h - 3):
+        d.line([(x + 24, wy), (x + 92, wy)], fill=(220, 235, 245), width=1)
+    d.ellipse([x + 5, y + h - 12, x + 11, y + h - 6], fill=(178, 39, 30))
+    d.line([(x + 5, y + h - 9), (x + 11, y + h - 9)], fill=(255, 255, 255), width=1)
 
 
 def scene_gaza(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(24, 28, 48))
     for bx, bh in [(8, 20), (30, 28), (54, 16), (74, 24)]:
         d.rectangle([x + bx, y + h - 6 - bh, x + bx + 16, y + h - 6], fill=(52, 52, 66))
-    for fx, fy in [(44, 14), (76, 16)]:
+    for fx, fy in [(44, 14), (76, 16), (108, 22)]:
         for ang in range(0, 360, 45):
             a = math.radians(ang)
             d.line([(x + fx, y + fy), (x + fx + 8 * math.cos(a), y + fy + 8 * math.sin(a))],
                    fill=(255, 160, 50), width=2)
         d.ellipse([x + fx - 3, y + fy - 3, x + fx + 3, y + fy + 3], fill=(255, 210, 100))
+    # smoke drifting above the skyline + fire glow at a building base
+    d.ellipse([x + 92, y + 2, x + 100, y + 10], fill=(90, 90, 104))
+    d.ellipse([x + 116, y + 0, x + 124, y + 8], fill=(90, 90, 104))
+    d.polygon([(x + 34, y + h - 6), (x + 38, y + h - 16), (x + 42, y + h - 6)],
+              fill=(255, 140, 40))
 
 
 def scene_parade(d, x, y, w, h):
     _sky(d, x, y, w, h, (196, 214, 228), (226, 232, 236))
     d.ellipse([x + 8, y + 4, x + 34, y + 14], fill=(150, 150, 150))
-    for bx, col in [(30, (178, 39, 30)), (58, (47, 109, 179)), (86, (208, 160, 40))]:
+    for bx, col in [(30, (178, 39, 30)), (58, (47, 109, 179)), (86, (208, 160, 40)),
+                    (114, (30, 125, 50))]:
         d.ellipse([x + bx, y + 10, x + bx + 18, y + 28], fill=col)
         d.line([(x + bx + 9, y + 28), (x + bx + 9, y + h - 6)], fill=(120, 120, 120), width=1)
+    # second cloud top-right + skyline strip at the bottom (left side only,
+    # clear of the balloon strings and the REPORTED pill)
+    d.ellipse([x + 148, y + 4, x + 176, y + 12], fill=(255, 255, 255))
+    for bx, bh in [(6, 8), (24, 12), (44, 9)]:
+        d.rectangle([x + bx, y + h - 6 - bh, x + bx + 12, y + h - 6], fill=(110, 110, 110))
 
 
 def scene_ecb(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(232, 226, 210))
     d.polygon([(x + 20, y + 8), (x + w - 20, y + 8), (x + w // 2, y + 20)], fill=(90, 84, 70))
-    for cx in (30, 52, 74):
+    for cx in (30, 52, 74, 96, 118):
         d.rectangle([x + cx, y + 22, x + cx + 8, y + h - 8], fill=(120, 112, 96))
     d.rectangle([x + 16, y + h - 8, x + w - 16, y + h - 4], fill=(90, 84, 70))
-    d.rectangle([x + w - 26, y + 6, x + w - 10, y + 18], fill=(30, 60, 140))
-    for dx in range(0, 3):
-        d.ellipse([x + w - 23 + dx * 5, y + 10, x + w - 20 + dx * 5, y + 13], fill=(255, 210, 60))
+    d.line([(x + 12, y + h - 2), (x + w - 12, y + h - 2)], fill=(90, 84, 70), width=1)
+    # bigger EU flag: blue field + ring of 5 gold stars
+    d.rectangle([x + w - 32, y + 4, x + w - 8, y + 20], fill=(30, 60, 140))
+    for ang in (90, 162, 234, 306, 18):
+        a = math.radians(ang)
+        sx = x + w - 20 + 5 * math.cos(a)
+        sy = y + 12 + 5 * math.sin(a)
+        d.ellipse([sx - 1, sy - 1, sx + 1, sy + 1], fill=(255, 210, 60))
 
 
 def scene_nvidia(d, x, y, w, h):
@@ -502,6 +564,13 @@ def scene_nvidia(d, x, y, w, h):
                fill=(140, 230, 160), width=2)
     d.line([(x + 8, y + 8), (x + w - 8, y + 8)], fill=(60, 140, 90), width=1)
     d.line([(x + 8, y + h - 8), (x + w - 8, y + h - 8)], fill=(60, 140, 90), width=1)
+    # "NVDA" label under the chip + circuit dots in the corners
+    nf = F(F_SANS_B, 8)
+    nt = "NVDA"
+    d.text((x + (w - nf.getlength(nt)) / 2, y + h // 2 + 15), nt, font=nf,
+           fill=(140, 230, 160))
+    for dx, dy in [(130, 10), (w - 10, 10), (10, h - 10), (w - 10, h - 10)]:
+        d.ellipse([x + dx - 2, y + dy - 2, x + dx + 2, y + dy + 2], fill=(140, 230, 160))
 
 
 def scene_gdp(d, x, y, w, h):
@@ -512,15 +581,31 @@ def scene_gdp(d, x, y, w, h):
            (x + 78, y + h - 28), (x + w - 12, y + 10)]
     d.line(pts, fill=(30, 125, 50), width=3)
     d.polygon([(x + w - 22, y + 8), (x + w - 8, y + 8), (x + w - 12, y + 20)], fill=(30, 125, 50))
+    # dashed red forecast line (below the actuals) + the 4.3% call-out
+    fpts = [(x + 12, y + h - 12), (x + 34, y + h - 15), (x + 56, y + h - 13),
+            (x + 78, y + h - 18), (x + w - 12, y + h - 22)]
+    for (ax, ay), (bx, by) in zip(fpts, fpts[1:]):
+        for t in range(0, 5):
+            sx = ax + (bx - ax) * t / 5.0
+            sy = ay + (by - ay) * t / 5.0
+            ex = ax + (bx - ax) * (t + 0.5) / 5.0
+            ey = ay + (by - ay) * (t + 0.5) / 5.0
+            d.line([(sx, sy), (ex, ey)], fill=(178, 39, 30), width=1)
+    gf = F(F_SANS_B, 9)
+    d.text((x + w - 54, y + 6), "4.3%", font=gf, fill=(30, 125, 50))
 
 
 def scene_bangkok(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(214, 206, 190))
-    for tx, th in [(14, 26), (34, 32), (56, 22)]:
+    for tx, th in [(14, 26), (34, 32), (56, 22), (96, 18)]:
         d.rectangle([x + tx, y + h - 8 - th, x + tx + 10, y + h - 8], fill=(96, 94, 88))
         d.rectangle([x + tx + 3, y + h - 8 - th - 6, x + tx + 7, y + h - 8 - th], fill=(96, 94, 88))
-    d.polygon([(x + 70, y + 20), (x + 78, y + 2), (x + 86, y + 20)], fill=(255, 130, 30))
-    for sx, sy, r in [(74, 16, 5), (84, 12, 6)]:
+    # horizontal pipe linking the towers + fire glow at the second tower base
+    d.line([(x + 14, y + h - 16), (x + 106, y + h - 16)], fill=(70, 68, 64), width=2)
+    d.ellipse([x + 32, y + h - 12, x + 46, y + h - 6], fill=(255, 140, 40))
+    # flame + smoke moved right of the place box (they were hidden behind it)
+    d.polygon([(x + 126, y + 22), (x + 134, y + 4), (x + 142, y + 22)], fill=(255, 130, 30))
+    for sx, sy, r in [(128, 14, 5), (140, 10, 5)]:
         d.ellipse([x + sx - r, y + sy - r, x + sx + r, y + sy + r], fill=(130, 128, 122))
 
 
@@ -537,8 +622,10 @@ def scene_heat(d, x, y, w, h):
                         outline=(120, 120, 120), width=1)
     d.ellipse([tx - 7, y + h - 16, tx + 7, y + h - 4], fill=(178, 39, 30))
     d.rectangle([tx - 1, y + 12, tx + 1, y + h - 12], fill=(178, 39, 30))
-    for wx in (88, 102, 116):
+    for wx in (92, 106, 120, 134, 148):
         d.arc([x + wx, y + 8, x + wx + 10, y + 30], 200, 340, fill=(196, 84, 32), width=2)
+    hf = F(F_SANS_B, 10)
+    d.text((x + 64, y + 4), "2°C", font=hf, fill=(178, 39, 30))
 
 
 SCENES = {
@@ -629,7 +716,7 @@ def draw_dot_map(d, x, y, w, h):
     def mx(lon):
         return x + (lon + 180.0) / 360.0 * w
     def my(lat):
-        return y + (84.0 - lat) / 144.0 * h
+        return y + (84.0 - lat) / 140.0 * h
     # land dots: fine grid so coastlines read as real continents
     lon = -180.0
     while lon <= 180.0:
@@ -735,12 +822,12 @@ def sidebar(d, x, y, w, h):
         d.text((x + 14, sy), num, font=nf, fill=col)
         lf = F(F_SANS, 10)
         d.text((x + 14, sy + 23), label, font=lf, fill=(205, 213, 228))
-        sy += 32
+        sy += 35
 
 
 def small_card(d, x, y, w, h, s):
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LINE, width=1)
-    sh = 40
+    sh = 45
     SCENES[s["scene"]](d, x + 1, y + 1, w - 2, sh)
     place_box(d, x + 4, y + 4, s["num"], s["place"], size=8, h=14)
     pf = F(F_SANS_B, 7)
@@ -774,7 +861,7 @@ def also_entry(d, x, y, w, num, code, city, head, deck):
     tx = nx + cw + 5
     hf, _ = fit_lines(d, city + " — " + head, F_SANS_B, 10, w - (tx - x), 1, min_size=8)
     d.text((tx, y), city + " — " + head, font=hf, fill=INK)
-    df = F(F_SERIF, 9)
+    df = F(F_SERIF, 10)
     dlines, trunc = wrap(d, deck, df, w, 1)
     if trunc:
         warn("also deck truncated: %r" % head[:40])
