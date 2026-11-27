@@ -1,30 +1,36 @@
-#!/usr/bin/env python3
-"""news-image-20261126 — entrypoint.
+"""Entry point: render the front page and copy it to the output dir.
 
-Copies the pre-rendered front page (entry.png, drawn by draw.py in
-this repository) to /output/entry.png. Standard library only: no
-network, no randomness, no image libraries. Deterministic: two runs
-write byte-identical files.
+Runs draw.py (same directory) with the current Python, then copies
+the rendered entry.png into MAKEFUN_OUTPUT_DIR (default /output).
+Standard library only.
 """
+
 import os
 import shutil
+import subprocess
 import sys
-
-HERE = os.path.dirname(os.path.abspath(__file__))
+from pathlib import Path
 
 
 def main():
-    # Copy only: the grader runs this program with no network, and
-    # it must write byte-identical output on every run.
-    src = os.path.join(HERE, "entry.png")
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    os.umask(0o022)
-    dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(src, dst)
-    os.chmod(dst, 0o644)
-    return 0
+    here = Path(__file__).resolve().parent
+    drawer = here / "draw.py"
+    rendered = here / "entry.png"
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    run = subprocess.run([sys.executable, str(drawer), str(rendered)],
+                         cwd=str(here), check=False,
+                         capture_output=True, text=True)
+    if run.returncode != 0:
+        sys.stderr.write(run.stdout)
+        sys.stderr.write(run.stderr)
+        raise SystemExit(f"draw.py failed with exit code {run.returncode}")
+    if run.stdout.strip():
+        print(run.stdout.strip())
+    target = out_dir / "entry.png"
+    shutil.copyfile(rendered, target)
+    print(f"copied entry.png to {target}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
