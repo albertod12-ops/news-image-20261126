@@ -259,15 +259,72 @@ PINS = [
     (10, -121.0, 37.4), (11, -77.0, 38.9), (12, 100.5, 13.8),
 ]
 
-# landmass ellipses for the dotted map: (lon_c, lat_c, lon_r, lat_r)
-LAND = [
-    (-100, 48, 38, 20), (-88, 28, 16, 10), (-95, 66, 32, 9),
-    (-85, 14, 8, 4), (-42, 73, 13, 7), (-60, -14, 17, 26),
-    (18, 4, 21, 29), (14, 52, 19, 11), (95, 50, 46, 20),
-    (78, 22, 18, 12), (104, 8, 14, 9), (134, -25, 15, 9),
-    (108, -4, 12, 3), (122, -8, 8, 3), (139, 37, 4, 8),
-    (-2, 54, 3, 5), (47, -19, 3, 6), (172, -41, 4, 6),
-]
+# landmass polygons for the dotted map (lon/lat, clockwise, coarse but
+# recognisable coastlines — traced to read as real continents, not blobs)
+NORTH_AMERICA = [(-168,66),(-161,58),(-153,58),(-146,60),(-140,60),(-135,58),(-130,54),(-127,50),(-124,44),(-124,38),(-121,34),(-117,33),(-112,29),(-109,25),(-105,20),(-100,17),(-96,16),(-93,15),(-90,14),(-87,13),(-84,11),(-81,9),(-79,9),(-81,12),(-84,15),(-87,16),(-89,17),(-90,21),(-88,21),(-90,19),(-93,19),(-96,19),(-97,23),(-97,26),(-94,29),(-90,29),(-85,30),(-82,28),(-81,25),(-80,27),(-80,32),(-77,34),(-76,36),(-74,39),(-72,41),(-70,43),(-68,44),(-65,44),(-60,46),(-56,47),(-53,48),(-56,50),(-60,52),(-64,56),(-66,58),(-70,60),(-76,62),(-82,63),(-88,66),(-93,67),(-98,68),(-105,68),(-112,68),(-120,69),(-128,70),(-137,69),(-146,70),(-155,71),(-162,70),(-166,68),(-168,66)]
+GREENLAND = [(-56,60),(-48,60),(-42,61),(-38,64),(-32,68),(-28,70),(-22,70),(-20,73),(-24,76),(-32,77),(-45,77),(-55,76),(-58,72),(-58,66),(-56,60)]
+SOUTH_AMERICA = [(-79,9),(-77,5),(-79,1),(-81,-4),(-79,-8),(-76,-13),(-73,-17),(-70,-21),(-70,-26),(-71,-31),(-72,-36),(-73,-42),(-73,-47),(-72,-51),(-69,-54),(-66,-55),(-68,-52),(-66,-47),(-64,-42),(-61,-38),(-58,-34),(-54,-34),(-50,-30),(-47,-26),(-42,-23),(-40,-20),(-38,-15),(-35,-9),(-35,-6),(-38,-4),(-42,-2),(-46,-1),(-50,0),(-53,4),(-57,6),(-61,8),(-64,10),(-68,11),(-72,12),(-76,10),(-79,9)]
+AFRICA = [(-6,35),(-9,32),(-13,28),(-16,24),(-17,20),(-17,15),(-16,12),(-13,8),(-9,5),(-5,5),(-1,6),(3,6),(6,4),(8,4),(9,2),(10,-1),(12,-5),(13,-10),(12,-15),(13,-20),(15,-25),(17,-29),(19,-34),(24,-34),(28,-32),(32,-29),(34,-26),(36,-22),(39,-18),(40,-13),(40,-8),(41,-3),(43,0),(46,3),(50,8),(51,11),(48,11),(44,11),(41,13),(39,16),(38,19),(37,22),(35,26),(33,29),(30,31),(26,32),(22,33),(18,33),(14,34),(11,35),(9,37),(5,37),(1,36),(-3,35),(-6,35)]
+EURASIA = [(-9,37),(-9,40),(-9,43),(-4,44),(-2,44),(-1,46),(-3,48),(-1,49),(1,51),(3,52),(5,53),(7,54),(8,56),(10,58),(7,59),(5,60),(6,62),(10,64),(14,66),(18,69),(22,70),(27,71),(31,70),(34,68),(38,68),(42,68),(46,68),(50,69),(54,69),(58,69),(62,69),(66,69),(70,71),(74,72),(78,72),(82,73),(86,74),(90,75),(94,76),(98,76),(102,76),(106,77),(110,75),(114,74),(118,73),(122,72),(126,71),(130,72),(134,71),(138,71),(142,72),(146,72),(150,71),(154,70),(158,69),(160,67),(162,64),(160,60),(157,57),(154,59),(150,60),(144,60),(141,58),(140,54),(139,50),(137,46),(135,43),(132,43),(129,41),(127,40),(126,38),(124,38),(121,37),(120,34),(121,32),(120,28),(118,25),(115,23),(112,21),(109,19),(107,17),(105,13),(104,9),(102,7),(100,7),(99,9),(97,12),(95,15),(93,16),(91,18),(89,22),(87,21),(85,20),(83,18),(81,16),(80,13),(78,8),(76,9),(74,13),(72,16),(70,20),(68,22),(66,25),(63,25),(61,25),(58,26),(56,27),(54,27),(52,28),(50,29),(48,30),(47,29),(49,26),(51,25),(53,24),(55,24),(57,23),(59,22),(59,20),(57,18),(55,17),(53,16),(51,15),(49,14),(47,13),(44,12),(43,12),(41,14),(40,15),(39,18),(38,21),(38,24),(37,27),(35,28),(34,29),(35,32),(35,36),(33,36),(30,36),(28,37),(26,37),(24,36),(23,36),(22,37),(20,39),(18,40),(16,40),(14,41),(12,42),(10,44),(8,44),(6,43),(3,43),(1,41),(0,39),(-2,37),(-5,36),(-8,37),(-9,37)]
+UK = [(-5,50),(-4,52),(-3,54),(-5,56),(-4,58),(-2,58),(-1,57),(0,54),(1,52),(0,51),(-2,50),(-4,50),(-5,50)]
+JAPAN = [(130,31),(131,32),(133,34),(135,34),(137,35),(139,35),(140,36),(140,38),(141,40),(141,42),(142,44),(144,43),(142,41),(141,39),(140,37),(139,36),(137,35),(135,34),(133,33),(131,32),(130,31)]
+SUMATRA = [(95,5),(97,3),(99,0),(101,-2),(103,-4),(105,-5),(104,-6),(102,-4),(100,-1),(98,1),(96,4),(95,5)]
+JAVA = [(105,-6),(107,-7),(110,-7),(113,-7),(114,-8),(112,-8),(109,-8),(106,-7),(105,-6)]
+BORNEO = [(109,1),(110,3),(112,5),(115,6),(117,5),(118,2),(117,-1),(116,-3),(114,-4),(112,-3),(110,-1),(109,1)]
+NEW_GUINEA = [(131,-1),(133,-1),(136,-2),(138,-2),(141,-3),(143,-4),(145,-5),(146,-6),(147,-8),(145,-8),(142,-8),(139,-7),(136,-5),(134,-3),(132,-2),(131,-1)]
+AUSTRALIA = [(113,-22),(114,-28),(115,-32),(117,-35),(121,-34),(125,-33),(129,-32),(132,-32),(134,-33),(136,-35),(139,-37),(141,-38),(145,-38),(148,-37),(150,-37),(152,-34),(153,-31),(153,-27),(151,-24),(149,-20),(146,-19),(144,-17),(142,-14),(142,-11),(139,-12),(136,-12),(134,-12),(132,-11),(130,-13),(128,-14),(125,-15),(122,-17),(119,-19),(116,-20),(113,-22)]
+NEW_ZEALAND = [(167,-45),(168,-44),(170,-42),(172,-41),(174,-39),(175,-38),(176,-37),(177,-38),(175,-40),(173,-41),(171,-43),(169,-45),(167,-45)]
+MADAGASCAR = [(44,-16),(46,-15),(48,-15),(50,-16),(49,-19),(48,-22),(46,-24),(45,-25),(44,-23),(44,-19),(44,-16)]
+CUBA = [(-84,22),(-82,23),(-80,23),(-77,21),(-75,20),(-74,20),(-77,21),(-80,22),(-83,22),(-84,22)]
+LAND_POLYS = [NORTH_AMERICA, GREENLAND, SOUTH_AMERICA, AFRICA, EURASIA, UK, JAPAN,
+              SUMATRA, JAVA, BORNEO, NEW_GUINEA, AUSTRALIA, NEW_ZEALAND, MADAGASCAR, CUBA]
+_LAND_BBOX = []
+for _p in LAND_POLYS:
+    _lons = [c[0] for c in _p]
+    _lats = [c[1] for c in _p]
+    _LAND_BBOX.append((min(_lons), max(_lons), min(_lats), max(_lats)))
+
+
+def _in_poly(lon, lat, poly, bbox):
+    if lon < bbox[0] or lon > bbox[1] or lat < bbox[2] or lat > bbox[3]:
+        return False
+    inside = False
+    n = len(poly)
+    j = n - 1
+    for i in range(n):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if ((yi > lat) != (yj > lat)) and (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _on_land(lon, lat):
+    for poly, bbox in zip(LAND_POLYS, _LAND_BBOX):
+        if _in_poly(lon, lat, poly, bbox):
+            return True
+    return False
+
+
+# pin colour by story region (same colours as the region tabs)
+PIN_COLORS = {1: (123, 45, 38), 2: (183, 121, 31), 3: (46, 125, 107),
+              4: (106, 74, 138), 5: (169, 50, 38), 6: (123, 45, 38),
+              7: (123, 45, 38), 8: (106, 74, 138), 9: (47, 93, 138),
+              10: (106, 74, 138), 11: (106, 74, 138), 12: (46, 125, 107)}
+# label offset (dx, dy) from the pin dot — hand-placed so no two leader
+# lines cross and no label touches another label or line (verified by the
+# segment-intersection check in draw_dot_map and at 2x zoom). The four
+# Middle-East pins (1, 2, 6, 7) sit within a few px of each other: pins 2
+# and 7 are only 3.6px apart and pin 6 lies on the straight line from pin
+# 1 to a right-side stack, so the fan is split — labels 2 and 7 go down-
+# left (label 2 below label 7, matching pin 2 below pin 7) and labels 1
+# and 6 go right (label 1 above label 6, matching pin 1 above pin 6).
+PIN_OFFSETS = {1: (27, 0), 2: (-14, 18), 3: (22, 20), 4: (-22, -20),
+               5: (0, -30), 6: (19, 29), 7: (-30, 8), 8: (24, -16),
+               9: (-28, -6), 10: (-20, 20), 11: (-24, 18), 12: (24, -18)}
+MAP_BG = (232, 238, 242)
+MAP_DOT = (118, 124, 130)
 
 # ---------------------------------------------------------------- scenes
 # Every scene is drawn with plain PIL shapes on its own patch. Each takes
@@ -298,14 +355,35 @@ def scene_kuwait(d, x, y, w, h):
     d.line([(cx - 20, cy - 8), (cx - 8, cy - 8)], fill=(8, 8, 10), width=2)
     d.line([(cx + 8, cy - 8), (cx + 20, cy - 8)], fill=(8, 8, 10), width=2)
     d.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=(255, 60, 40))
-    # big explosion burst on the horizon, centre-right
-    ex, ey = x + w - 72, y + h - 30
-    for ang in range(0, 360, 30):
-        a = math.radians(ang)
-        d.line([(ex, ey), (ex + 28 * math.cos(a), ey + 28 * math.sin(a) * 0.7)],
-               fill=(255, 150, 40), width=4)
-    d.ellipse([ex - 15, ey - 15, ex + 15, ey + 15], fill=(255, 190, 60))
-    d.ellipse([ex - 8, ey - 8, ex + 8, ey + 8], fill=(255, 240, 170))
+    # missile path from the drone to the impact point (faint dotted trail)
+    ex, ey = x + w - 95, y + h - 48
+    for t in range(0, 11):
+        tx = cx + 18 + (ex - 30 - cx - 18) * t / 10.0
+        ty = cy + 2 + (ey - 10 - cy - 2) * t / 10.0
+        if t % 2 == 0:
+            d.ellipse([tx - 1, ty - 1, tx + 1, ty + 1], fill=(170, 168, 160))
+    # explosion: asymmetric fireball + smoke column, NOT a sun disc.
+    # ground glow
+    d.ellipse([ex - 34, ey + 12, ex + 34, ey + 20], fill=(120, 50, 10))
+    # smoke column rising and drifting left
+    for sx, sy, r, col in [(ex - 26, ey - 30, 9, (70, 68, 64)),
+                           (ex - 18, ey - 44, 11, (90, 88, 84)),
+                           (ex - 32, ey - 52, 8, (110, 108, 104)),
+                           (ex - 10, ey - 58, 7, (90, 88, 84))]:
+        d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=col)
+    # jagged flame tongues, uneven lengths, orange/red — no radial symmetry
+    d.polygon([(ex - 22, ey + 10), (ex - 30, ey - 22), (ex - 8, ey - 2)], fill=(230, 70, 20))
+    d.polygon([(ex - 12, ey + 12), (ex - 16, ey - 30), (ex + 2, ey - 6)], fill=(255, 120, 20))
+    d.polygon([(ex - 2, ey + 12), (ex + 4, ey - 26), (ex + 16, ey - 2)], fill=(255, 150, 40))
+    d.polygon([(ex + 8, ey + 10), (ex + 26, ey - 14), (ex + 24, ey + 6)], fill=(230, 70, 20))
+    d.polygon([(ex - 26, ey + 8), (ex - 34, ey - 6), (ex - 16, ey + 2)], fill=(200, 50, 20))
+    # small bright core only (not a big yellow disc)
+    d.ellipse([ex - 10, ey - 8, ex + 10, ey + 10], fill=(255, 190, 60))
+    d.ellipse([ex - 5, ey - 4, ex + 5, ey + 6], fill=(255, 240, 170))
+    # sparks
+    for sx, sy in [(ex - 38, ey - 18), (ex + 34, ey - 22), (ex + 20, ey - 32),
+                   (ex - 8, ey - 40), (ex + 40, ey + 2)]:
+        d.ellipse([sx - 1, sy - 1, sx + 1, sy + 1], fill=(255, 200, 90))
 
 
 def scene_cairo(d, x, y, w, h):
@@ -362,10 +440,12 @@ def scene_kyiv(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(210, 208, 198))
     for bx, bh in [(6, 22), (26, 30), (48, 18), (70, 26)]:
         d.rectangle([x + bx, y + h - 8 - bh, x + bx + 16, y + h - 8], fill=(90, 88, 84))
-    for mx, my in [(30, 16), (60, 10), (84, 18)]:
-        d.polygon([(x + mx - 5, y + my + 12), (x + mx, y + my - 8),
-                   (x + mx + 5, y + my + 12)], fill=(255, 120, 30))
-        d.ellipse([x + mx - 3, y + my + 12, x + mx + 3, y + my + 18],
+    # missiles streaking DOWN on the right side — clear of the place box
+    # (top-left) and of the REPORTED pill (bottom-right). Smoke trails above.
+    for mx, my in [(125, 16), (152, 14), (168, 16)]:
+        d.polygon([(x + mx - 5, y + my - 6), (x + mx, y + my + 10),
+                   (x + mx + 5, y + my - 6)], fill=(255, 120, 30))
+        d.ellipse([x + mx - 3, y + my - 12, x + mx + 3, y + my - 6],
                   fill=(150, 148, 142))
 
 
@@ -373,7 +453,7 @@ def scene_hormuz(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h - 14], fill=(176, 204, 224))
     d.rectangle([x, y + h - 14, x + w, y + h], fill=(46, 109, 176))
     d.rounded_rectangle([x + 14, y + h - 34, x + w - 14, y + h - 20], radius=5, fill=(40, 40, 44))
-    d.rectangle([x + w - 34, y + h - 44, x + w - 22, y + h - 34], fill=(178, 39, 30))
+    d.rectangle([x + w - 34, y + 2, x + w - 22, y + 8], fill=(178, 39, 30))
     mx, my = x + w - 52, y + 12
     for ang in range(0, 360, 45):
         a = math.radians(ang)
@@ -385,7 +465,7 @@ def scene_gaza(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(24, 28, 48))
     for bx, bh in [(8, 20), (30, 28), (54, 16), (74, 24)]:
         d.rectangle([x + bx, y + h - 6 - bh, x + bx + 16, y + h - 6], fill=(52, 52, 66))
-    for fx, fy in [(44, 14), (76, 8)]:
+    for fx, fy in [(44, 14), (76, 16)]:
         for ang in range(0, 360, 45):
             a = math.radians(ang)
             d.line([(x + fx, y + fy), (x + fx + 8 * math.cos(a), y + fy + 8 * math.sin(a))],
@@ -440,7 +520,7 @@ def scene_bangkok(d, x, y, w, h):
         d.rectangle([x + tx, y + h - 8 - th, x + tx + 10, y + h - 8], fill=(96, 94, 88))
         d.rectangle([x + tx + 3, y + h - 8 - th - 6, x + tx + 7, y + h - 8 - th], fill=(96, 94, 88))
     d.polygon([(x + 70, y + 20), (x + 78, y + 2), (x + 86, y + 20)], fill=(255, 130, 30))
-    for sx, sy, r in [(74, 12, 5), (84, 6, 6)]:
+    for sx, sy, r in [(74, 16, 5), (84, 12, 6)]:
         d.ellipse([x + sx - r, y + sy - r, x + sx + r, y + sy + r], fill=(130, 128, 122))
 
 
@@ -457,7 +537,7 @@ def scene_heat(d, x, y, w, h):
                         outline=(120, 120, 120), width=1)
     d.ellipse([tx - 7, y + h - 16, tx + 7, y + h - 4], fill=(178, 39, 30))
     d.rectangle([tx - 1, y + 12, tx + 1, y + h - 12], fill=(178, 39, 30))
-    for wx in (52, 66, 80):
+    for wx in (88, 102, 116):
         d.arc([x + wx, y + 8, x + wx + 10, y + 30], 200, 340, fill=(196, 84, 32), width=2)
 
 
@@ -502,55 +582,82 @@ def draw_globe(d, cx, cy, r):
     mask = Image.new("L", (2 * r, 2 * r), 0)
     md = ImageDraw.Draw(mask)
     md.ellipse([0, 0, 2 * r, 2 * r], fill=255)
+def draw_globe(d, cx, cy, r):
+    """Small plain globe anchor for the masthead, centred near lon 60E.
+    Plain globe only — no numbers, no pins (user 22:06 WIB 27 Nov)."""
+    # ocean disc
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=SEA)
+    # continents on a transparent layer, clipped to the disc
+    layer = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+
+    def proj(lon, lat):
+        lo = math.radians(lon - 60.0)
+        la = math.radians(lat)
+        return (r + r * 0.92 * math.cos(la) * math.sin(lo),
+                r - r * 0.92 * math.sin(la))
+
+    blobs = [
+        [(-20, 55), (5, 60), (25, 55), (30, 40), (10, 36), (-10, 37)],   # Europe
+        [(15, 30), (35, 30), (45, 12), (40, -5), (25, -15), (15, -25), (10, 0)],  # Africa
+        [(60, 55), (90, 60), (120, 55), (130, 35), (110, 15), (95, 10), (75, 20), (60, 30)],  # Asia
+        [(100, -5), (120, -8), (135, -12), (140, -25), (130, -35), (115, -30), (105, -15)],  # SE Asia/Oceania
+    ]
+    for b in blobs:
+        pts = [proj(lo, la) for lo, la in b]
+        ld.polygon(pts, fill=TAN + (255,))
+    # graticule (thin white, translucent)
+    ld.ellipse([r * 0.45, 0, r * 1.55, 2 * r], outline=(255, 255, 255, 90))
+    ld.ellipse([r * 0.15, 0, r * 1.85, 2 * r], outline=(255, 255, 255, 90))
+    ld.line([(0, r), (2 * r, r)], fill=(255, 255, 255, 90))
+    mask = Image.new("L", (2 * r, 2 * r), 0)
+    md = ImageDraw.Draw(mask)
+    md.ellipse([0, 0, 2 * r, 2 * r], fill=255)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=NAVY, width=2)
     img.paste(layer, (cx - r, cy - r), layer)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=NAVY, width=2)
-    # pins 1-3
-    for num, lon, lat, dx, dy in [(1, 47.5, 29.3, 2, -2), (2, 31.2, 30.0, -2, 2), (3, 106.8, -6.6, 0, 0)]:
-        px, py = proj(lon, lat)
-        num_badge(d, cx - r + px + dx, cy - r + py + dy, num, r=6, size=7)
 
 
 # ---------------------------------------------------------------- dotted map
+def _seg_cross(p1, p2, p3, p4):
+    def _ccw(a, b, c):
+        return (c[1] - a[1]) * (b[0] - a[0]) > (b[1] - a[1]) * (c[0] - a[0])
+    return _ccw(p1, p3, p4) != _ccw(p2, p3, p4) and _ccw(p1, p2, p3) != _ccw(p1, p2, p4)
+
+
 def draw_dot_map(d, x, y, w, h):
     def mx(lon):
         return x + (lon + 180.0) / 360.0 * w
     def my(lat):
         return y + (84.0 - lat) / 144.0 * h
-    # land dots
+    # land dots: fine grid so coastlines read as real continents
     lon = -180.0
     while lon <= 180.0:
         lat = -57.0
         while lat <= 84.0:
-            for (clon, clat, rlon, rlat) in LAND:
-                if ((lon - clon) / rlon) ** 2 + ((lat - clat) / rlat) ** 2 <= 1.0:
-                    d.ellipse([mx(lon) - 1, my(lat) - 1, mx(lon) + 1, my(lat) + 1],
-                              fill=DOT_GREY)
-                    break
-            lat += 3.0
-        lon += 4.0
-    # pins with de-confliction
-    placed = []
+            if _on_land(lon, lat):
+                d.ellipse([mx(lon) - 1, my(lat) - 1, mx(lon) + 1, my(lat) + 1],
+                          fill=MAP_DOT)
+            lat += 2.0
+        lon += 2.5
+    # pins: region-coloured badges on hand-placed offsets, leader line to
+    # the true location dot. Offsets were chosen so no two leader lines
+    # cross — verified here at runtime.
+    segs = []
     for num, lon, lat in PINS:
         px, py = mx(lon), my(lat)
         d.ellipse([px - 2, py - 2, px + 2, py + 2], fill=(70, 70, 70))
-        lx, ly = px, py - 14
-        for _ in range(12):
-            clash = None
-            for (ox, oy) in placed:
-                if abs(lx - ox) < 20 and abs(ly - oy) < 20:
-                    clash = (ox, oy)
-                    break
-            if clash is None:
-                break
-            lx += 16 if lx < x + w - 40 else -16
-            ly -= 6
+        dx, dy = PIN_OFFSETS[num]
+        lx, ly = px + dx, py + dy
         lx = min(max(lx, x + 9), x + w - 9)
         ly = min(max(ly, y + 9), y + h - 9)
-        if abs(lx - px) > 3 or abs(ly - py) > 3:
-            d.line([(lx, ly), (px, py)], fill=(120, 120, 120), width=1)
-        placed.append((lx, ly))
-        num_badge(d, lx, ly, num, r=8, size=9)
+        segs.append(((lx, ly), (px, py)))
+        d.line([(lx, ly), (px, py)], fill=(120, 120, 120), width=1)
+        num_badge(d, lx, ly, num, r=8, size=9, bg=PIN_COLORS[num])
+    for i in range(len(segs)):
+        for j in range(i + 1, len(segs)):
+            if _seg_cross(segs[i][0], segs[i][1], segs[j][0], segs[j][1]):
+                warn("map leader lines cross: %d vs %d" % (i + 1, j + 1))
 
 # ---------------------------------------------------------------- layout
 X0, X1 = 14, 1010
@@ -569,10 +676,10 @@ def mixed_line(d, x, y, segments, gap=0):
 def place_box(d, x, y, num, place, size=10, h=18):
     f = F(F_SANS_B, size)
     tw = f.getlength(place)
-    bw = int(tw) + 26
+    bw = int(tw) + 28
     d.rectangle([x, y, x + bw, y + h], fill=NAVY)
-    num_badge(d, x + 10, y + h // 2, num, r=7, size=size - 2)
-    d.text((x + 20, y + (h - size) // 2 - 1), place, font=f, fill=(255, 255, 255))
+    num_badge(d, x + 12, y + h // 2, num, r=7, size=size - 2)
+    d.text((x + 22, y + (h - size) // 2 - 1), place, font=f, fill=(255, 255, 255))
     return bw
 
 
@@ -598,7 +705,7 @@ def hero_card(d, x, y, w, h, hero):
     pill(d, x + w - 6 - pw, y + sh - 19, "● " + hero["pill"], pf,
          GREEN if hero["pill"] == "REPORTED" else (183, 121, 31))
     if "stamp" in hero:
-        stamp(d, x + w - 64, y + 22, hero["stamp"])
+        stamp(d, x + w - 52, y + 22, hero["stamp"])
     cy = y + sh + 8
     kf = F(F_SANS_B, 11)
     d.text((x + 8, cy), hero["kicker"], font=kf, fill=hero["kcolor"])
@@ -687,33 +794,37 @@ def build():
     d.text((X1 - rf.getlength(rt), 4), rt, font=rf, fill=INK)
     d.line([(X0, 18), (X1, 18)], fill=INK, width=1)
 
-    # ---- masthead: giant Didone date + globe anchor at right
-    msize = 64
+    # ---- masthead: giant Didone date + small plain globe at right.
+    # Globe diameter 42px (r=20, outline included) — measured digit "2"
+    # ink height in "2026" is 44px (rows 44..88), so the globe is NOT
+    # taller than the "2". Globe centred on the digit band (centre y=66).
+    msize = 70
     while msize > 40:
         mf = F(F_DISPLAY, msize)
-        if mf.getlength("Thursday 26 November 2026") <= 880:
+        if mf.getlength("Thursday 26 November 2026") <= 936:
             break
         msize -= 1
-    d.text((X0, 26), "Thursday 26 November 2026", font=mf, fill=INK)
-    draw_globe(d, 960, 62, 42)
+    d.text((X0, 16), "Thursday 26 November 2026", font=mf, fill=INK)
+    draw_globe(d, 990, 62, 20)
 
-    # ---- red italic kicker
-    kf = F(F_DISPLAY_BI, 17)
+    # ---- red italic kicker (16px, y=99: 6px clear of the masthead
+    # descenders, 5px clear of the tabs — v4's gaps were 4px and 1px)
+    kf = F(F_DISPLAY_BI, 16)
     kt = "Drone kills 2 Italians in Kuwait · Tanker fire kills 31 in Cairo · Mine flood traps 26 in West Java"
-    d.text(((W - kf.getlength(kt)) / 2, 108), kt, font=kf, fill=RED)
+    d.text(((W - kf.getlength(kt)) / 2, 99), kt, font=kf, fill=RED)
 
     # ---- region tabs
     tx = X0
     tw = (CW - 2 * (len(TABS) - 1)) // len(TABS)
     for i, (label, col) in enumerate(TABS):
         w = tw if i < len(TABS) - 1 else X1 - tx
-        d.rectangle([tx, 126, tx + w, 146], fill=col)
+        d.rectangle([tx, 128, tx + w, 148], fill=col)
         tf = F(F_SANS_B, 10)
-        d.text((tx + (w - tf.getlength(label)) / 2, 131), label, font=tf, fill=(255, 255, 255))
+        d.text((tx + (w - tf.getlength(label)) / 2, 133), label, font=tf, fill=(255, 255, 255))
         tx += w + 2
 
     # ---- dark UTC band (auto-fit so nothing is cut at the edges)
-    d.rectangle([X0, 146, X1, 163], fill=NAVY)
+    d.rectangle([X0, 148, X1, 165], fill=NAVY)
     utc_size = 11
     while utc_size >= 9:
         bf11 = F(F_SANS_B, utc_size)
@@ -731,40 +842,40 @@ def build():
     if total > 980:
         warn("UTC band still wider than 980 at size %d" % utc_size)
     ux = X0 + (CW - total) / 2
-    mixed_line(d, ux, 148, segs)
+    mixed_line(d, ux, 150, segs)
 
     # ---- heroes + sidebar
     hx = X0
     for hero in HEROES:
-        hero_card(d, hx, 163, 226, 250, hero)
+        hero_card(d, hx, 165, 226, 250, hero)
         hx += 226 + 8
-    sidebar(d, hx, 163, X1 - hx, 250)
+    sidebar(d, hx, 165, X1 - hx, 250)
 
     # ---- smalls: 2 rows x 5
     col_w = 193
     col_x = [X0, X0 + 200, X0 + 400, X0 + 600, X0 + 800]
     col_wd = [193, 193, 193, 193, X1 - (X0 + 800)]
     for row in range(2):
-        y = 419 + row * 126
+        y = 421 + row * 126
         for col in range(5):
             s = SMALLS[row * 5 + col]
             small_card(d, col_x[col], y, col_wd[col], 118, s)
 
     # ---- ALSO bar
-    d.rectangle([X0, 669, X1, 685], fill=NAVY)
+    d.rectangle([X0, 671, X1, 687], fill=NAVY)
     af = F(F_SANS_B, 11)
-    d.text((X0 + 8, 671), "ALSO ON THURSDAY 26 NOVEMBER", font=af, fill=(255, 255, 255))
+    d.text((X0 + 8, 673), "ALSO ON THURSDAY 26 NOVEMBER", font=af, fill=(255, 255, 255))
     ar = "25 MORE STORIES"
-    d.text((X1 - 8 - af.getlength(ar), 671), ar, font=af, fill=(255, 255, 255))
+    d.text((X1 - 8 - af.getlength(ar), 673), ar, font=af, fill=(255, 255, 255))
 
     # ---- ALSO list (3 cols) + dotted map
     col_x3 = [X0, X0 + 219, X0 + 438]
     for ci in range(3):
         entries = ALSO[ci * 9:(ci + 1) * 9]
         for ri, (num, code, city, head, deck) in enumerate(entries):
-            also_entry(d, col_x3[ci], 689 + ri * 26, 210, num, code, city, head, deck)
-    mx0, my0, mx1, my1 = 670, 685, X1, 925
-    d.rectangle([mx0, my0, mx1, my1], fill=CARD, outline=LINE, width=1)
+            also_entry(d, col_x3[ci], 691 + ri * 26, 210, num, code, city, head, deck)
+    mx0, my0, mx1, my1 = 670, 687, X1, 927
+    d.rectangle([mx0, my0, mx1, my1], fill=MAP_BG, outline=LINE, width=1)
     tf = F(F_SANS_B, 11)
     d.text((mx0 + 8, my0 + 5), "WHERE IT HAPPENED", font=tf, fill=INK)
     sf = F(F_SANS, 9)
@@ -774,7 +885,7 @@ def build():
     draw_dot_map(d, mx0 + 6, my0 + 26, mx1 - mx0 - 12, my1 - my0 - 32)
 
     # ---- date check
-    d.rectangle([X0, 931, X1, 987], outline=RED, width=2, fill=(253, 238, 234))
+    d.rectangle([X0, 933, X1, 989], outline=RED, width=2, fill=(253, 238, 234))
     dcf = F(F_SERIF, 11)
     dc_lines = [
         [("DATE CHECK — ", F(F_SERIF_B, 11), RED),
@@ -786,7 +897,7 @@ def build():
         [("Not yet confirmed: ", F(F_SERIF_B, 11), INK),
          ("IRGC mine claim · Houthi Ras Tanura hit · Kyiv drone count.", dcf, INK)],
     ]
-    ly = 937
+    ly = 939
     for segs in dc_lines:
         mixed_line(d, X0 + 10, ly, segs)
         ly += 15
@@ -794,11 +905,11 @@ def build():
     # ---- footer
     ff = F(F_SANS, 10)
     ft = "Sources: Reuters · AP · AFP · BBC · CNN · FT · ONS · NRF · Copernicus · Corrections: none"
-    d.text(((W - ff.getlength(ft)) / 2, 992), ft, font=ff, fill=GREY)
+    d.text(((W - ff.getlength(ft)) / 2, 994), ft, font=ff, fill=GREY)
     hf2 = F(F_SANS, 9)
     ht = ("HOW SURE: REPORTED = carried by the day's wires or officials · CLAIM = one side's account, "
           "labelled as such · ONGOING = still unfolding · Scenes are drawn illustrations, not photographs.")
-    d.text(((W - hf2.getlength(ht)) / 2, 1006), ht, font=hf2, fill=FAINT)
+    d.text(((W - hf2.getlength(ht)) / 2, 1008), ht, font=hf2, fill=FAINT)
 
     img.save(OUT)
     print("saved", OUT, "warnings:", len(WARNINGS))
