@@ -275,8 +275,8 @@ def render():
     def gpt(lon, lat):
         return (cx + (lon - 55.0) * scale, cy - lat * scale)
 
-    kx, ky = gpt(48, 29)
-    ax, ay = gpt(31, 30)
+    kx, ky = gpt(50, 29)
+    ax, ay = gpt(29, 30)
     bx, by = gpt(107, -6.6)
     pin(drw, kx, ky, 1)
     pin(drw, ax, ay, 2)
