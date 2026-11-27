@@ -1,24 +1,20 @@
-"""Entry point: copy the pre-rendered front page to the output dir.
+"""Entry point for the Sum 26 v3 submission.
 
-The server runs with standard library only (no Pillow installed), so
-this entrypoint does NOT run draw.py: it copies the entry.png already
-rendered and committed in this repository into MAKEFUN_OUTPUT_DIR
-(default /output). Standard library only.
+Copies the pre-rendered entry.png from this repository into the output
+directory. Standard library only: the grading server installs nothing,
+so this file must not import Pillow, draw.py, or any third-party module.
 """
-
 import os
 import shutil
-from pathlib import Path
 
 
 def main():
-    here = Path(__file__).resolve().parent
-    rendered = here / "entry.png"
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "entry.png"
-    shutil.copyfile(rendered, target)
-    print(f"copied entry.png to {target}")
+    here = os.path.dirname(os.path.abspath(__file__))
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    src = os.path.join(here, "entry.png")
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(src, dst)
 
 
 if __name__ == "__main__":
