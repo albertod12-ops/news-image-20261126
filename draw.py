@@ -365,11 +365,14 @@ def scene_kuwait(d, x, y, w, h):
     # explosion: asymmetric fireball + smoke column, NOT a sun disc.
     # ground glow
     d.ellipse([ex - 34, ey + 12, ex + 34, ey + 20], fill=(120, 50, 10))
-    # smoke column rising and drifting left
+    # smoke column rising and drifting left — all puffs fully INSIDE the
+    # scene: the topmost puff used to sit at ey-58 (centre y+2, r=7), so its
+    # top 4px crossed the card's top edge and painted over the UTC band.
+    # Moved down so the highest puff starts 5px below the scene top.
     for sx, sy, r, col in [(ex - 26, ey - 30, 9, (70, 68, 64)),
                            (ex - 18, ey - 44, 11, (90, 88, 84)),
-                           (ex - 32, ey - 52, 8, (110, 108, 104)),
-                           (ex - 10, ey - 58, 7, (90, 88, 84))]:
+                           (ex - 32, ey - 49, 8, (110, 108, 104)),
+                           (ex - 10, ey - 48, 7, (90, 88, 84))]:
         d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=col)
     # jagged flame tongues, uneven lengths, orange/red — no radial symmetry
     d.polygon([(ex - 22, ey + 10), (ex - 30, ey - 22), (ex - 8, ey - 2)], fill=(230, 70, 20))
